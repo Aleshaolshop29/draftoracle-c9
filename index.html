@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DraftOracle C9 — Monte Carlo Draft Simulator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">DO</div>
+    <div>
+      <h1>DraftOracle <span>C9</span></h1>
+      <p>Monte Carlo draft simulator + agent coach for LoL macro scouting</p>
+    </div>
+  </div>
+  <div class="badge">DEMO DATA — sample ratings until GRID access is granted</div>
+</header>
+
+<main>
+  <section class="draft">
+    <div class="team blue">
+      <h2>Blue side</h2>
+      <div id="blue-picks"></div>
+    </div>
+    <div class="center">
+      <div class="winprob">
+        <div class="wp-labels"><span id="wp-blue">50%</span><span>draft win probability</span><span id="wp-red">50%</span></div>
+        <div class="wp-bar"><div id="wp-fill"></div></div>
+      </div>
+      <button id="simulate-btn">Run 10,000 Monte Carlo sims</button>
+      <div id="sim-results" class="sim-results">Pick champions, then simulate the game 10,000 times.</div>
+      <div id="histogram" class="histogram" aria-label="Margin distribution"></div>
+    </div>
+    <div class="team red">
+      <h2>Red side</h2>
+      <div id="red-picks"></div>
+    </div>
+  </section>
+
+  <section class="panels">
+    <article class="panel">
+      <h3>Agent coach</h3>
+      <ul id="coach-lines"></ul>
+      <button id="gameplan-btn" class="ghost">Download 1-page gameplan (.md)</button>
+    </article>
+    <article class="panel">
+      <h3>Live draft — next pick recommendation</h3>
+      <label>Team to pick
+        <select id="pick-side"><option value="blue">Blue</option><option value="red">Red</option></select>
+      </label>
+      <ol id="recommendations"></ol>
+      <p class="hint">Clear a slot (—) to simulate a live draft state. Recommendations rank every legal pick by resulting win probability in &lt;60s of coach time.</p>
+    </article>
+    <article class="panel">
+      <h3>Backtest (demo sample)</h3>
+      <div id="backtest"></div>
+      <p class="hint">400 sampled drafts, outcomes drawn with execution noise the model cannot see. Accuracy + Brier + calibration shown openly — no cherry-picking.</p>
+    </article>
+  </section>
+</main>
+
+<footer>DraftOracle C9 · Cloud9 x JetBrains: Sky's The Limit 2026 · Category: LoL Macro Scouting &amp; Draft · Built with JetBrains IDE + Junie workflow (.junie/)</footer>
+
+<script src="draft-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
